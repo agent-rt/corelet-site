@@ -27,7 +27,8 @@ export const htmlLang: Record<Locale, string> = {
   ja: "ja",
 };
 
-export const DMG = "https://cdn.aglet.dev/dist/Aglet.dmg";
+export const DMG = "https://cdn.aglet.dev/macos/Aglet.dmg";
+export const WIN_SETUP = "https://cdn.aglet.dev/win/Aglet-Setup.exe";
 export const BREW = "brew install aglet-dev/tap/aglet";
 export const CATALOG = "https://registry.aglet.dev";
 export const FEEDBACK = "https://github.com/aglet-dev/feedback";
@@ -45,7 +46,7 @@ export const AGENT_PROMPT = `Install Aglet and build me a hello-world tool.
    heading and a button that shows a toast.
 6. Validate it:  aglet validate hello
 7. Install the app (it hosts the live dev window):
-     curl -fsSL https://cdn.aglet.dev/dist/Aglet.dmg -o /tmp/Aglet.dmg
+     curl -fsSL https://cdn.aglet.dev/macos/Aglet.dmg -o /tmp/Aglet.dmg
      hdiutil attach /tmp/Aglet.dmg -nobrowse -quiet
      ditto "/Volumes/Aglet/Aglet.app" /Applications/Aglet.app
      hdiutil detach "/Volumes/Aglet" -quiet
@@ -61,7 +62,7 @@ type Strings = {
   description: string;
   tag: string;
   badges: string[];
-  cta: { download: string; agent: string; catalog: string };
+  cta: { download: string; downloadWin: string; agent: string; catalog: string };
   how: { title: string; steps: Pillar[] };
   aglets: { title: string; lede: string; items: [string, string][] };
   why: { title: string; pillars: Pillar[] };
@@ -93,8 +94,8 @@ export const strings: Record<Locale, Strings> = {
     description:
       "Aglet turns what your AI coding agent writes into small, native-quality desktop tools — no native code, no account, all on your machine. Keep them private, or share them.",
     tag: "Your AI agent writes it. Aglet renders it natively. You keep it — or share it.",
-    badges: ["macOS", "iOS (coming)", "Android (coming)", "Web (coming)"],
-    cta: { download: "Download for macOS", agent: "Build with your agent ↓", catalog: "Browse the catalog →" },
+    badges: ["macOS", "Windows", "iOS (coming)", "Android (coming)"],
+    cta: { download: "Download for macOS", downloadWin: "Download for Windows", agent: "Build with your agent ↓", catalog: "Browse the catalog →" },
     how: {
       title: "How it works",
       steps: [
@@ -150,8 +151,8 @@ export const strings: Record<Locale, Strings> = {
     title: "Aglet —— 你的 AI agent 造的原生小工具",
     description: "Aglet 把你的 AI coding agent 写出来的东西,变成小而原生质感的桌面小工具 —— 不写原生代码、无账号、全在你本机。自己用,也能分享。",
     tag: "你的 AI agent 写,Aglet 原生渲染,归你 —— 也能分享。",
-    badges: ["macOS", "iOS(即将)", "Android(即将)", "Web(即将)"],
-    cta: { download: "下载 macOS 版", agent: "用你的 agent 构建 ↓", catalog: "浏览 catalog →" },
+    badges: ["macOS", "Windows", "iOS(即将)", "Android(即将)"],
+    cta: { download: "下载 macOS 版", downloadWin: "下载 Windows 版", agent: "用你的 agent 构建 ↓", catalog: "浏览 catalog →" },
     how: {
       title: "怎么用",
       steps: [
@@ -207,8 +208,8 @@ export const strings: Record<Locale, Strings> = {
     title: "Aglet —— AI エージェントが作る、ネイティブ品質のミニアプリ",
     description: "Aglet は、あなたの AI コーディングエージェントが書いたものを、小さくネイティブ品質のデスクトップミニアプリに変えます —— ネイティブコード不要、アカウント不要、すべて自分のマシン上。自分用にも、共有にも。",
     tag: "AI エージェントが書き、Aglet がネイティブに描画。あなたのもの —— 共有も自由。",
-    badges: ["macOS", "iOS(近日)", "Android(近日)", "Web(近日)"],
-    cta: { download: "macOS 版をダウンロード", agent: "エージェントで作る ↓", catalog: "カタログを見る →" },
+    badges: ["macOS", "Windows", "iOS(近日)", "Android(近日)"],
+    cta: { download: "macOS 版をダウンロード", downloadWin: "Windows 版をダウンロード", agent: "エージェントで作る ↓", catalog: "カタログを見る →" },
     how: {
       title: "使い方",
       steps: [
